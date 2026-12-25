@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CampKit — ร้านอุปกรณ์แคมป์ปิ้ง &amp; เดินป่า</title>
+    <meta
+      name="description"
+      content="ร้านอุปกรณ์แคมป์ปิ้งและเดินป่า โทนเอิร์ธโทน พร้อมระบบคำนวณน้ำหนักรวมในตะกร้า จัดการสต็อก และใบเสร็จคำสั่งซื้อ"
+    />
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+    <link rel="apple-touch-icon" href="images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- แถบนำทางด้านบน -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand" aria-label="CampKit หน้าแรก">
+          <span class="brand-mark">
+            <img
+              src="images/logo.jpg"
+              alt="โลโก้ CampKit"
+              class="brand-logo"
+              width="40"
+              height="40"
+            />
+          </span>
+          <span class="brand-text">
+            <strong>CampKit</strong>
+            <small>อุปกรณ์แคมป์ปิ้ง &amp; เดินป่า</small>
+          </span>
+        </a>
+
+        <nav class="topbar-actions" aria-label="เมนูจัดการร้าน">
+          <button
+            type="button"
+            id="toggleManageBtn"
+            class="btn btn-ghost"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path
+                d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              />
+            </svg>
+            <span>จัดการสินค้า</span>
+          </button>
+          <button type="button" id="openOrdersBtn" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path
+                d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                fill="none"
+              />
+              <path
+                d="M9 8h6M9 12h6M9 16h4"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>ประวัติสั่งซื้อ</span>
+            <span id="orderCountBadge" class="pill-count hidden">0</span>
+          </button>
+          <button type="button" id="openAddModalBtn" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path
+                d="M12 5v14M5 12h14"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>เพิ่มสินค้า</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- แบนเนอร์หลัก -->
+    <section id="top" class="hero">
+      <svg
+        class="hero-mountains"
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 160V98L120 62L245 104L390 48L560 112L740 58L910 108L1080 38L1260 96L1440 52V160H0Z"
+          fill="rgba(255,255,255,0.06)"
+        />
+        <path
+          d="M0 160V118L170 86L340 128L510 82L690 124L880 78L1070 122L1270 76L1440 114V160H0Z"
+          fill="rgba(255,255,255,0.05)"
+        />
+      </svg>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow"
+            >คอลเลกชันออกแคมป์ · คัดของเบา ทน ใช้ได้จริง</span
+          >
+          <h1>จัดกระเป๋าให้พอดี แล้วออกไปพักใต้แสงดาว</h1>
+          <p>
+            เลือกอุปกรณ์แคมป์ปิ้งครบจบในที่เดียว
+            พร้อมระบบคำนวณน้ำหนักรวมในตะกร้าแบบเรียลไทม์
+            รู้ทันทีว่าแบกไหวหรือควรแชร์กับเพื่อน
+          </p>
+          <div class="hero-presets" role="group" aria-label="ตัวกรองทริปด่วน">
+            <button type="button" class="preset-chip" data-preset="ultralight">
+              สายแบกเป้ Ultralight
+            </button>
+            <button type="button" class="preset-chip" data-preset="carcamp">
+              แคมป์ครอบครัว / รถยนต์
+            </button>
+            <button type="button" class="preset-chip" data-preset="bestseller">
+              สินค้าขายดี
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="สรุปข้อมูลร้าน">
+          <div class="stat-card">
+            <span class="stat-label">สินค้าพร้อมขาย</span>
+            <strong id="statAvailable" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">รุ่นน้ำหนักเบา</span>
+            <strong id="statUltralight" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">โค้ดส่วนลด 10%</span>
+            <strong class="stat-value stat-code">CAMP10</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- พื้นที่จัดการร้าน (แสดงเมื่อเปิดโหมดจัดการสินค้า) -->
+    <div id="manageBanner" class="manage-banner hidden">
+      <div class="container manage-banner-inner">
+        <div class="manage-banner-info">
+          <strong>โหมดจัดการสินค้าเปิดอยู่</strong>
+          <span
+            >สามารถแก้ไข เปิด/ปิดขาย ปรับสต็อก
+            หรือลบสินค้าได้จากแต่ละการ์ด</span
+          >
+        </div>
+        <div class="manage-banner-actions">
+          <button
+            type="button"
+            id="resetSampleBtn"
+            class="btn btn-sm btn-outline-dark"
+          >
+            รีเซ็ตสินค้าตัวอย่าง
+          </button>
+          <button
+            type="button"
+            id="closeManageBtn"
+            class="btn btn-sm btn-primary"
+          >
+            เสร็จสิ้น
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- เนื้อหาหลัก -->
+    <div class="container layout">
+      <main class="catalog" aria-label="รายการสินค้า">
+        <!-- แถบค้นหา & ตัวกรอง -->
+        <section class="toolbar" aria-label="ค้นหาและกรองสินค้า">
+          <div class="toolbar-top">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true">
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  fill="none"
+                />
+                <path
+                  d="m20 20-3.5-3.5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                class="input search-input"
+                placeholder="ค้นหาชื่อสินค้า รายละเอียด หรือหมวดหมู่..."
+                aria-label="ค้นหาสินค้า"
+              />
+            </div>
+
+            <select
+              id="styleFilter"
+              class="select"
+              aria-label="กรองตามสไตล์การแคมป์"
+            >
+              <option value="">ทุกสไตล์แคมป์</option>
+              <option value="ultralight">Ultralight (สายแบกเป้)</option>
+              <option value="carcamp">Car Camp (สายรถยนต์)</option>
+              <option value="allround">อเนกประสงค์ (ใช้ได้ทุกทริป)</option>
+            </select>
+
+            <select
+              id="sortSelect"
+              class="select"
+              aria-label="เรียงลำดับสินค้า"
+            >
+              <option value="featured">แนะนำ / ขายดี</option>
+              <option value="price-asc">ราคา: ต่ำ → สูง</option>
+              <option value="price-desc">ราคา: สูง → ต่ำ</option>
+              <option value="weight-asc">น้ำหนัก: เบา → หนัก</option>
+              <option value="name-asc">ชื่อสินค้า: ก → ฮ</option>
+            </select>
+          </div>
+
+          <div class="toolbar-bottom">
+            <div
+              id="categoryChips"
+              class="chip-row"
+              role="tablist"
+              aria-label="หมวดหมู่สินค้า"
+            ></div>
+
+            <label class="toggle-check">
+              <input type="checkbox" id="inStockOnly" />
+              <span>เฉพาะพร้อมซื้อ</span>
+            </label>
+          </div>
+        </section>
+
+        <div class="catalog-meta">
+          <p id="resultSummary" class="result-summary">กำลังโหลดสินค้า...</p>
+          <button type="button" id="clearFiltersBtn" class="link-btn hidden">
+            ล้างตัวกรองทั้งหมด
+          </button>
+        </div>
+
+        <!-- กริดสินค้า -->
+        <section
+          id="productGrid"
+          class="product-grid"
+          aria-live="polite"
+        ></section>
+      </main>
+
+      <!-- ตะกร้าสินค้า (Sidebar บนเดสก์ท็อป / Drawer บนมือถือ) -->
+      <div
+        id="cartBackdrop"
+        class="drawer-backdrop hidden"
+        aria-hidden="true"
+      ></div>
+      <aside id="cartPanel" class="cart-panel" aria-label="ตะกร้าสินค้า">
+        <div class="cart-header">
+          <div>
+            <h2>
+              ตะกร้าสินค้า <span id="cartItemCount" class="cart-count">0</span>
+            </h2>
+            <p class="cart-subtitle">คำนวณราคาและน้ำหนักกระเป๋าอัตโนมัติ</p>
+          </div>
+          <div class="cart-header-actions">
+            <button
+              type="button"
+              id="clearCartBtn"
+              class="link-btn link-danger hidden"
+            >
+              ล้างตะกร้า
+            </button>
+            <button
+              type="button"
+              id="closeCartBtn"
+              class="icon-btn mobile-only"
+              aria-label="ปิดตะกร้า"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- มิเตอร์น้ำหนักกระเป๋า (ฟีเจอร์เด่น CampKit) -->
+        <div class="weight-meter">
+          <div class="weight-meter-head">
+            <span>น้ำหนักสัมภาระรวม</span>
+            <strong id="cartWeightText" class="mono">0 กรัม</strong>
+          </div>
+          <div
+            class="meter-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="weightProgressTrack"
+          >
+            <div id="weightProgressBar" class="meter-fill"></div>
+          </div>
+          <div class="weight-meter-foot">
+            <select
+              id="packGoalSelect"
+              class="mini-select"
+              aria-label="เป้าหมายน้ำหนักกระเป๋า"
+            >
+              <option value="5000">เป้า 5 กก. · Ultralight</option>
+              <option value="10000" selected>
+                เป้า 10 กก. · เดินป่า 1–2 คืน
+              </option>
+              <option value="20000">เป้า 20 กก. · Car Camp</option>
+            </select>
+            <span id="weightHint" class="weight-hint">ยังไม่เลือกของ</span>
+          </div>
+        </div>
+
+        <!-- แถบส่งฟรี -->
+        <div class="shipping-bar">
+          <div class="shipping-text" id="shippingProgressText">
+            เพิ่มอีก ฿2,000 เพื่อรับสิทธิ์ส่งฟรี
+          </div>
+          <div class="meter-track meter-thin">
+            <div
+              id="shippingProgressBar"
+              class="meter-fill meter-fill-accent"
+            ></div>
+          </div>
+        </div>
+
+        <!-- รายการสินค้าในตะกร้า -->
+        <ul id="cartList" class="cart-list"></ul>
+
+        <!-- โค้ดส่วนลด & สรุปยอด -->
+        <div class="cart-footer">
+          <form id="couponForm" class="coupon-row" novalidate>
+            <input
+              id="couponInput"
+              type="text"
+              class="input input-sm"
+              placeholder="โค้ดส่วนลด (เช่น CAMP10)"
+              aria-label="โค้ดส่วนลด"
+            />
+            <button
+              type="submit"
+              id="applyCouponBtn"
+              class="btn btn-sm btn-outline-dark"
+            >
+              ใช้โค้ด
+            </button>
+          </form>
+          <p id="couponStatus" class="coupon-status hidden"></p>
+
+          <dl class="summary-lines">
+            <div>
+              <dt>ยอดรวมสินค้า</dt>
+              <dd id="cartSubtotal" class="mono">฿0</dd>
+            </div>
+            <div id="discountRow" class="hidden summary-discount">
+              <dt>
+                ส่วนลด (<span id="appliedCouponCode"></span>)
+                <button
+                  type="button"
+                  id="removeCouponBtn"
+                  class="link-btn-inline"
+                >
+                  เอาออก
+                </button>
+              </dt>
+              <dd id="cartDiscount" class="mono">-฿0</dd>
+            </div>
+            <div>
+              <dt>ค่าจัดส่ง</dt>
+              <dd id="cartShipping" class="mono">฿0</dd>
+            </div>
+            <div class="summary-total">
+              <dt>ยอดสุทธิ</dt>
+              <dd id="cartTotal" class="mono">฿0</dd>
+            </div>
+          </dl>
+
+          <button
+            type="button"
+            id="checkoutBtn"
+            class="btn btn-accent btn-block"
+            disabled
+          >
+            ยืนยันคำสั่งซื้อ
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ปุ่มตะกร้าลอยสำหรับมือถือ -->
+    <button
+      type="button"
+      id="mobileCartFab"
+      class="mobile-cart-fab"
+      aria-label="เปิดตะกร้าสินค้า"
+    >
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+        <path
+          d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        />
+        <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor" />
+        <circle cx="17.5" cy="19.5" r="1.4" fill="currentColor" />
+      </svg>
+      <span>ตะกร้า <strong id="fabCount">0</strong></span>
+      <span class="fab-divider">·</span>
+      <span id="fabWeight" class="mono">0 ก.</span>
+      <span class="fab-divider">·</span>
+      <strong id="fabTotal" class="mono">฿0</strong>
+    </button>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">
+          <img
+            src="images/logo.jpg"
+            alt=""
+            class="footer-logo"
+            width="24"
+            height="24"
+            aria-hidden="true"
+          />
+          <span><strong>CampKit</strong> — ร้านค้าอุปกรณ์แคมป์ปิ้ง</span>
+        </p>
+        <p>
+          &copy; 2026 SORIYA “YA” SUN
+          <a href="contact.html">ติดต่อ</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Modal เพิ่ม/แก้ไขสินค้า -->
+    <div
+      id="productModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="productModalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="productModalTitle">เพิ่มสินค้าใหม่</h2>
+          <button
+            type="button"
+            class="icon-btn"
+            data-close-modal="productModal"
+            aria-label="ปิดหน้าต่าง"
+          >
+            ✕
+          </button>
+        </div>
+        <form id="productForm" class="modal-body form-grid">
+          <input type="hidden" id="editingProductId" />
+
+          <div class="field field-full">
+            <label for="productName"
+              >ชื่อสินค้า <span class="req">*</span></label
+            >
+            <input
+              id="productName"
+              type="text"
+              class="input"
+              maxlength="80"
+              placeholder="เช่น เต็นท์โดม Ultralight 2 คน"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="productCategory"
+              >หมวดหมู่ <span class="req">*</span></label
+            >
+            <select id="productCategory" class="select" required></select>
+          </div>
+
+          <div class="field">
+            <label for="productStyle"
+              >สไตล์การแคมป์ <span class="req">*</span></label
+            >
+            <select id="productStyle" class="select" required>
+              <option value="ultralight">Ultralight (สายแบกเป้)</option>
+              <option value="allround">อเนกประสงค์ (ใช้ได้ทุกทริป)</option>
+              <option value="carcamp">Car Camp (สายรถยนต์)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="productPrice"
+              >ราคา (บาท) <span class="req">*</span></label
+            >
+            <input
+              id="productPrice"
+              type="number"
+              class="input"
+              min="0"
+              step="0.01"
+              placeholder="1290"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="productWeight"
+              >น้ำหนัก (กรัม) <span class="req">*</span></label
+            >
+            <input
+              id="productWeight"
+              type="number"
+              class="input"
+              min="1"
+              step="1"
+              placeholder="450"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="productStock"
+              >จำนวนสต็อก (ชิ้น) <span class="req">*</span></label
+            >
+            <input
+              id="productStock"
+              type="number"
+              class="input"
+              min="0"
+              step="1"
+              placeholder="10"
+              required
+            />
+          </div>
+
+          <div class="field field-flags">
+            <label class="toggle-check">
+              <input id="productActive" type="checkbox" checked />
+              <span>พร้อมจำหน่าย</span>
+            </label>
+            <label class="toggle-check">
+              <input id="productBestseller" type="checkbox" />
+              <span>ป้ายสินค้าขายดี</span>
+            </label>
+          </div>
+
+          <div class="field field-full">
+            <label for="productImage"
+              >รูปภาพสินค้า (URL หรือไฟล์ในโฟลเดอร์ images/)</label
+            >
+            <input
+              id="productImage"
+              type="text"
+              class="input"
+              placeholder="เช่น images/tent-dome.jpg หรือ https://..."
+            />
+          </div>
+
+          <div class="field field-full">
+            <label for="productDescription">รายละเอียดสินค้า</label>
+            <textarea
+              id="productDescription"
+              class="input textarea"
+              rows="3"
+              maxlength="200"
+              placeholder="ระบุจุดเด่น วัสดุ ขนาด หรือคำแนะนำการใช้งาน"
+            ></textarea>
+          </div>
+
+          <div class="modal-footer field-full">
+            <button
+              type="button"
+              class="btn btn-ghost"
+              data-close-modal="productModal"
+            >
+              ยกเลิก
+            </button>
+            <button type="submit" id="saveProductBtn" class="btn btn-primary">
+              บันทึกสินค้า
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal ยืนยันคำสั่งซื้อ -->
+    <div
+      id="checkoutModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="checkoutModalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="checkoutModalTitle">ยืนยันคำสั่งซื้อ</h2>
+          <button
+            type="button"
+            class="icon-btn"
+            data-close-modal="checkoutModal"
+            aria-label="ปิดหน้าต่าง"
+          >
+            ✕
+          </button>
+        </div>
+        <form id="checkoutForm" class="modal-body form-grid">
+          <div class="checkout-preview field-full" id="checkoutPreview"></div>
+
+          <div class="field">
+            <label for="customerName"
+              >ชื่อผู้สั่งซื้อ <span class="req">*</span></label
+            >
+            <input
+              id="customerName"
+              type="text"
+              class="input"
+              placeholder="เช่น ธนพล ใจดี"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="customerPhone"
+              >เบอร์โทรศัพท์ <span class="req">*</span></label
+            >
+            <input
+              id="customerPhone"
+              type="tel"
+              class="input"
+              placeholder="081-234-5678"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="deliveryMethod">วิธีรับสินค้า</label>
+            <select id="deliveryMethod" class="select">
+              <option value="shipping">จัดส่งพัสดุตามที่อยู่</option>
+              <option value="pickup">
+                รับด้วยตัวเองที่หน้าร้าน (ฟรีค่าส่ง)
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tripDate">วันออกทริป (ถ้ามี)</label>
+            <input id="tripDate" type="date" class="input" />
+          </div>
+
+          <div class="field field-full" id="addressField">
+            <label for="customerAddress"
+              >ที่อยู่จัดส่ง <span class="req">*</span></label
+            >
+            <textarea
+              id="customerAddress"
+              class="input textarea"
+              rows="2"
+              placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"
+            ></textarea>
+          </div>
+
+          <div class="field field-full">
+            <label for="orderNote">หมายเหตุเพิ่มเติม</label>
+            <input
+              id="orderNote"
+              type="text"
+              class="input"
+              placeholder="เช่น ต้องการใบกำกับภาษี หรือฝากวางหน้าบ้าน"
+            />
+          </div>
+
+          <div class="modal-footer field-full">
+            <button
+              type="button"
+              class="btn btn-ghost"
+              data-close-modal="checkoutModal"
+            >
+              กลับไปแก้ไข
+            </button>
+            <button type="submit" class="btn btn-accent">
+              สั่งซื้อและออกใบเสร็จ
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal ใบเสร็จคำสั่งซื้อ -->
+    <div
+      id="receiptModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="receiptModalTitle"
+    >
+      <div class="modal-card modal-receipt">
+        <div class="modal-header no-print">
+          <h2 id="receiptModalTitle">ใบเสร็จรับเงิน / สรุปคำสั่งซื้อ</h2>
+          <button
+            type="button"
+            class="icon-btn"
+            data-close-modal="receiptModal"
+            aria-label="ปิดหน้าต่าง"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="receiptContent" class="modal-body receipt-sheet"></div>
+        <div class="modal-footer no-print">
+          <button
+            type="button"
+            class="btn btn-ghost"
+            data-close-modal="receiptModal"
+          >
+            ปิด
+          </button>
+          <button type="button" id="printReceiptBtn" class="btn btn-primary">
+            พิมพ์ใบเสร็จ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal ประวัติสั่งซื้อ -->
+    <div
+      id="ordersModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ordersModalTitle"
+    >
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <h2 id="ordersModalTitle">ประวัติคำสั่งซื้อ</h2>
+          <button
+            type="button"
+            class="icon-btn"
+            data-close-modal="ordersModal"
+            aria-label="ปิดหน้าต่าง"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="ordersList" class="modal-body orders-list"></div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            id="clearOrdersBtn"
+            class="btn btn-sm btn-ghost link-danger hidden"
+          >
+            ล้างประวัติทั้งหมด
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-close-modal="ordersModal"
+          >
+            ปิด
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- แจ้งเตือน Toast -->
+    <div
+      id="toastStack"
+      class="toast-stack"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
