@@ -4,6 +4,7 @@
 
 ## 🌐 เปิดดูหน้าเว็บ (GitHub Pages Shortcut)
 
-- **เปิดหน้าเว็บ CampKit:** https://s0riy0.github.io/fullstackclass_2026_1167109051017_soriya/20261219/
-- **เปิดไฟล์ `index.html` โดยตรง:** https://s0riy0.github.io/fullstackclass_2026_1167109051017_soriya/20261219/index.html
+- **เปิดหน้าเว็บ CV :** https://s0riy0.github.io/fullstackclass_2026_1167109051017_soriya/20261212/
+- **เปิดหน้าเว็บ CampKit อุปกรณ์แคมป์ปิ้ง & เดินป่า :** https://s0riy0.github.io/fullstackclass_2026_1167109051017_soriya/20261219/
+
 
