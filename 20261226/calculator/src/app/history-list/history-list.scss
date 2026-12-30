@@ -1,0 +1,32 @@
+.history-section {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  color: #1e293b;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  padding: 4px 0;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.empty-text {
+  padding: 4px 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}

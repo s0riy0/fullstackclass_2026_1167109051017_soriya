@@ -1,0 +1,11 @@
+<section class="history-section">
+  <h2>ประวัติการคำนวณ</h2>
+
+  <ul class="history-list">
+    @for (item of items(); track item.id) {
+      <li class="history-item">{{ item.expression }}</li>
+    } @empty {
+      <li class="empty-text">ยังไม่มีรายการคำนวณ</li>
+    }
+  </ul>
+</section>

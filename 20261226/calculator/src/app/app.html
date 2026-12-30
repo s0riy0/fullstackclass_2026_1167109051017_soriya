@@ -1,0 +1,45 @@
+<main class="container">
+  <div class="card">
+    <h1>เครื่องคิดเลข</h1>
+
+    <div class="form-row">
+      <div class="input-group">
+        <label for="num1">ตัวแปรที่ 1</label>
+        <input
+          id="num1"
+          type="text"
+          [(ngModel)]="num1"
+          placeholder="เช่น 1"
+        />
+      </div>
+
+      <div class="input-group operator-group">
+        <label for="operator">Operator</label>
+        <input
+          id="operator"
+          type="text"
+          [(ngModel)]="operator"
+          placeholder="+ - * /"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="num2">ตัวแปรที่ 2</label>
+        <input
+          id="num2"
+          type="text"
+          [(ngModel)]="num2"
+          placeholder="เช่น 2"
+        />
+      </div>
+    </div>
+
+    <button class="calc-btn" type="button" (click)="calculate()">คำนวณ</button>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <app-history-list [items]="history()" />
+  </div>
+</main>
